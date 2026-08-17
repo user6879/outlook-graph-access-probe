@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Outlook Graph Access Probe</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main>
+    <header><div><span class="badge">PHASE 1</span><h1>Outlook Graph Access Probe</h1><p>Delegated Mail.Read Go/No-Go-Test · 1.0.1-rc-phase1-zero-install</p></div></header>
+
+
+    <section class="panel"><h2>Entra-Konfiguration</h2>
+      <p class="hint">Keine Secrets. Client ID und Tenant ID werden nur lokal im Browser-Speicher dieses Add-ins gespeichert.</p>
+      <div class="config-grid">
+        <label>Application / Client ID<input id="config-client-id" type="text" autocomplete="off" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></label>
+        <label>Directory / Tenant ID<input id="config-tenant-id" type="text" autocomplete="off" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx oder common"></label>
+      </div>
+      <div class="buttons compact"><button id="btn-config-save">Konfiguration speichern</button><span id="config-status" class="hint"></span></div>
+    </section>
+
+    <section class="panel"><h2>Teststeuerung</h2>
+      <div class="buttons">
+        <button id="btn-env">1. Umgebung prüfen</button><button id="btn-login">2. Mit Microsoft anmelden / User.Read</button>
+        <button id="btn-mailread">3. Mail.Read testen</button><button id="btn-messages">4. Nachrichten abrufen</button>
+        <button id="btn-detail">5. Ausgewählte Nachricht öffnen</button><button id="btn-pagination">6. Pagination testen</button>
+        <button id="btn-folders">7. Mailordner testen</button><button id="btn-export">Diagnose exportieren</button>
+      </div>
+      <div class="error" id="last-error"></div>
+    </section>
+
+    <section class="panel"><h2>Capability Dashboard</h2><table><tbody id="capabilities"></tbody></table>
+      <div id="final-status" class="final not_tested">NOT_TESTED</div><p id="final-reason"></p><p id="admin-action" class="admin-action"></p>
+    </section>
+
+    <section class="panel"><h2>Nachrichten</h2><p>Ausgewählt: <strong id="selected-message">–</strong></p><div id="message-list" class="message-list">Noch nicht geladen.</div></section>
+    <section class="panel"><h2>Nachrichtendetail</h2><pre id="detail-meta">Noch nicht geladen.</pre><div id="message-body" class="mail-body">Noch nicht geladen.</div></section>
+    <section class="panel"><h2>Mailordner</h2><pre id="folder-list">Noch nicht geladen.</pre></section>
+    <section class="panel"><h2>Sichere Diagnose-Metadaten</h2><details><summary>Identity</summary><pre id="identity-json"></pre></details><details><summary>Graph</summary><pre id="graph-json"></pre></details></section>
+
+    <section class="panel"><h2>Runtime Log</h2><div class="buttons compact"><button id="btn-log-copy">Log kopieren</button><button id="btn-log-export">Log exportieren</button><button id="btn-log-clear">Log löschen</button></div><pre id="runtime-log" class="runtime-log"></pre></section>
+  </main>
+  <script type="module" src="./taskpane.js"></script>
+</body>
+</html>
